@@ -7,7 +7,7 @@ import type {
 } from '../types';
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
-  apiBaseUrl: 'http://127.0.0.1:8000',
+  apiBaseUrl: 'https://quantumshield-api-yghs.onrender.com',
   language: 'tr',
   theme: 'dark',
   headerInspectionConsent: false,
@@ -36,9 +36,15 @@ export async function loadSettings(): Promise<ExtensionSettings> {
   if (!hasChromeStorage()) return { ...DEFAULT_SETTINGS, ai: { ...DEFAULT_SETTINGS.ai } };
   const data = await chrome.storage.local.get(KEYS.SETTINGS);
   const stored = (data[KEYS.SETTINGS] as Partial<ExtensionSettings> | undefined) ?? {};
+  const mergedUrl = stored.apiBaseUrl?.trim();
+  const apiBaseUrl =
+    !mergedUrl || mergedUrl === 'http://127.0.0.1:8000'
+      ? DEFAULT_SETTINGS.apiBaseUrl
+      : mergedUrl;
   return {
     ...DEFAULT_SETTINGS,
     ...stored,
+    apiBaseUrl,
     ai: { ...DEFAULT_SETTINGS.ai, ...(stored.ai ?? {}) },
   };
 }

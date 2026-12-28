@@ -29,6 +29,7 @@ export function SettingsTab({ settings, dict, onSave }: Props) {
     msg?: string;
   }>({ status: 'idle' });
   const [showKey, setShowKey] = useState(false);
+  const [showAdvancedServer, setShowAdvancedServer] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [aiSavedNotice, setAiSavedNotice] = useState(false);
 
@@ -302,38 +303,49 @@ export function SettingsTab({ settings, dict, onSave }: Props) {
         </div>
       </div>
 
-      {/* Backend API URL */}
+      {/* Advanced: Self-Hosted Enterprise Backend URL (collapsed by default) */}
       <div className="qs-card rounded-xl p-3 space-y-2">
-        <label className="block text-xs font-semibold">{dict.settings.apiUrl}</label>
-        <div className="flex gap-1.5">
-          <input
-            type="url"
-            required
-            value={draft.apiBaseUrl}
-            onChange={(e) => {
-              setDraft((prev) => ({ ...prev, apiBaseUrl: e.target.value }));
-              setHealthStatus('idle');
-            }}
-            className="flex-1 px-2.5 py-1.5 text-xs font-mono rounded-lg qs-card-alt outline-none"
-          />
-          <button
-            type="button"
-            onClick={handleTestBackend}
-            className="px-2.5 py-1.5 text-xs rounded-lg qs-card-alt hover:border-sky-400 cursor-pointer shrink-0"
-          >
-            {dict.settings.testConnection}
-          </button>
-        </div>
-        {healthStatus === 'ok' && (
-          <div className="text-[11px] text-emerald-400 flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            {dict.settings.connected}
-          </div>
-        )}
-        {healthStatus === 'error' && (
-          <div className="text-[11px] text-rose-400 flex items-center gap-1">
-            <XCircle className="w-3.5 h-3.5" />
-            {dict.settings.disconnected}
+        <button
+          type="button"
+          onClick={() => setShowAdvancedServer((v) => !v)}
+          className="w-full flex items-center justify-between text-xs font-semibold qs-muted hover:text-sky-400 cursor-pointer"
+        >
+          <span>{dict.settings.apiUrl} (Enterprise / Self-Hosted)</span>
+          <span>{showAdvancedServer ? '−' : '+'}</span>
+        </button>
+        {showAdvancedServer && (
+          <div className="space-y-2 pt-1">
+            <div className="flex gap-1.5">
+              <input
+                type="url"
+                required
+                value={draft.apiBaseUrl}
+                onChange={(e) => {
+                  setDraft((prev) => ({ ...prev, apiBaseUrl: e.target.value }));
+                  setHealthStatus('idle');
+                }}
+                className="flex-1 px-2.5 py-1.5 text-xs font-mono rounded-lg qs-card-alt outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleTestBackend}
+                className="px-2.5 py-1.5 text-xs rounded-lg qs-card-alt hover:border-sky-400 cursor-pointer shrink-0"
+              >
+                {dict.settings.testConnection}
+              </button>
+            </div>
+            {healthStatus === 'ok' && (
+              <div className="text-[11px] text-emerald-400 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                {dict.settings.connected}
+              </div>
+            )}
+            {healthStatus === 'error' && (
+              <div className="text-[11px] text-rose-400 flex items-center gap-1">
+                <XCircle className="w-3.5 h-3.5" />
+                {dict.settings.disconnected}
+              </div>
+            )}
           </div>
         )}
       </div>

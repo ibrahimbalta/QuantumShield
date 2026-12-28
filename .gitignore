@@ -9,5 +9,6 @@ backend/.pytest_cache/
 # Node / Extension
 extension/node_modules/
 extension/dist/
+*.zip
 .DS_Store
 Thumbs.db

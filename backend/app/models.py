@@ -160,7 +160,7 @@ class Partner(Base):
     company_name: Mapped[str] = mapped_column(String(160), nullable=False)
     tagline: Mapped[str] = mapped_column(String(240), nullable=False)
     website_url: Mapped[str] = mapped_column(String(500), nullable=False)
-    logo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    logo_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     contact_name: Mapped[str] = mapped_column(String(160), default="", nullable=False)
     contact_phone: Mapped[str] = mapped_column(String(40), default="", nullable=False)
     contact_email: Mapped[str] = mapped_column(String(255), nullable=False)

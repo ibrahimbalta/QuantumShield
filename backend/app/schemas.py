@@ -240,7 +240,7 @@ class PartnerApplyRequest(BaseModel):
     company_name: str = Field(..., min_length=2, max_length=160)
     tagline: str = Field(..., min_length=4, max_length=240)
     website_url: str = Field(..., min_length=8, max_length=500)
-    logo_url: str | None = Field(default=None, max_length=500)
+    logo_url: str | None = Field(default=None, max_length=120000)
     contact_name: str = Field(..., min_length=2, max_length=160)
     contact_phone: str = Field(..., min_length=6, max_length=40)
     contact_email: str = Field(..., min_length=5, max_length=255)

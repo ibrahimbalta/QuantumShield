@@ -50,13 +50,32 @@ def list_approved_partners(db: Session = Depends(get_db)) -> list[Partner]:
     )
 
 
+ALLOWED_IMAGE_DATA_PREFIXES = (
+    "data:image/png;base64,",
+    "data:image/jpeg;base64,",
+    "data:image/webp;base64,",
+)
+
+
+def _validate_logo_value(raw: str) -> str:
+    cleaned = raw.strip()
+    if cleaned.startswith(ALLOWED_IMAGE_DATA_PREFIXES):
+        if len(cleaned) > 120_000:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Uploaded logo is too large (max ~90 KB).",
+            )
+        return cleaned
+    return _validate_https_url(cleaned, "logo_url")
+
+
 @router.post("/apply", response_model=PartnerAdminResponse, status_code=status.HTTP_201_CREATED)
 def apply_as_partner(payload: PartnerApplyRequest, db: Session = Depends(get_db)) -> Partner:
     """Public endpoint for cybersecurity firms to request a sponsored partner listing."""
     website = _validate_https_url(payload.website_url, "website_url")
     logo: str | None = None
     if payload.logo_url and payload.logo_url.strip():
-        logo = _validate_https_url(payload.logo_url, "logo_url")
+        logo = _validate_logo_value(payload.logo_url)
 
     record = Partner(
         company_name=payload.company_name.strip(),
@@ -252,7 +271,12 @@ def serve_partner_admin_console() -> str:
         }
         tbody.innerHTML = list.map(p => `
           <tr>
-            <td><strong>${esc(p.company_name)}</strong> (${esc(p.country)})<br/><span class="muted">${esc(p.tagline)}</span></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${p.logo_url ? `<img src="${esc(p.logo_url)}" alt="" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;" />` : ''}
+                <div><strong>${esc(p.company_name)}</strong> (${esc(p.country)})<br/><span class="muted">${esc(p.tagline)}</span></div>
+              </div>
+            </td>
             <td>
               <strong>${esc(p.contact_name)}</strong><br/>
               <span style="color:#fbbf24;font-family:monospace">${esc(p.contact_phone)}</span><br/>

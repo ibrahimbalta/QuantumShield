@@ -11,10 +11,10 @@
 }
 
 .theme-light {
-  --qs-bg: #f8fafc;
-  --qs-surface: #ffffff;
-  --qs-surface-alt: #f1f5f9;
-  --qs-border: #e2e8f0;
+  --qs-bg: #e2e8f0;
+  --qs-surface: #f1f5f9;
+  --qs-surface-alt: #e6ecf5;
+  --qs-border: #cbd5e1;
   --qs-text: #0f172a;
   --qs-muted: #475569;
   --qs-accent: #0284c7;
@@ -38,4 +38,33 @@ body {
 
 .qs-muted {
   color: var(--qs-muted);
+}
+
+/* High-contrast typography overrides for Soft Light Gray theme */
+.theme-light .text-amber-300,
+.theme-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+.theme-light .text-emerald-300,
+.theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.theme-light .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+.theme-light .text-orange-300,
+.theme-light .text-orange-400 {
+  color: #c2410c !important;
+}
+
+.theme-light .text-rose-300,
+.theme-light .text-rose-400 {
+  color: #be123c !important;
+}
+
+.theme-light .text-violet-200 {
+  color: #5b21b6 !important;
 }

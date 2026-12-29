@@ -71,7 +71,7 @@ def create_app() -> FastAPI:
         response.headers["Referrer-Policy"] = "no-referrer"
         return response
 
-    @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
+    @app.api_route("/privacy", methods=["GET", "HEAD"], response_class=HTMLResponse, include_in_schema=False)
     def privacy_policy() -> str:
         return """<!doctype html>
 <html lang="en">
